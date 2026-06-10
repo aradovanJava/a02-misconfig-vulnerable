@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Demo trgovina</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color:#1c1c1c; }
+        nav { display:flex; gap:16px; align-items:center; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:24px; }
+        nav a { color:#b8860b; text-decoration:none; font-weight:600; }
+        nav .spacer { flex:1; }
+        .card { border:1px solid #ddd; border-radius:12px; padding:20px; margin-bottom:16px; }
+        .warn { background:#fff7e6; border:1px solid #ffe1a8; padding:12px; border-radius:8px; margin-top:8px; font-size:.9rem; }
+        code { background:#f3f3f3; padding:2px 6px; border-radius:4px; }
+        button { background:none; border:0; color:#b8860b; cursor:pointer; font-weight:600; }
+    </style>
+</head>
+<body>
+<nav>
+    <a th:href="@{/}">Početna</a>
+    <a th:href="@{/xml-demo}">Uvoz narudžbi (XML)</a>
+    <a th:href="@{/trigger-error}">Test greške</a>
+    <span class="spacer"></span>
+    <span>Prijavljen: <b th:text="${username}">korisnik</b></span>
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Odjava</button>
+    </form>
+</nav>
+
+<h1>Dobrodošli u demo trgovinu</h1>
+
+<div class="card">
+    <h3>Konfiguracijska tajna (namjerno izložena)</h3>
+    <p>API ključ iz konfiguracije: <code th:text="${apiSecret}">...</code></p>
+    <div class="warn">
+        A02 demo: tajna je hardkodirana u <code>application.properties</code> i čitljiva
+        i preko <code>/actuator/env</code>. U produkciji bi trebala doći iz tajne pohrane
+        (vault / okolinske varijable), nikad iz repozitorija.
+    </div>
+</div>
+
+<div class="card">
+    <h3>Probaj sljedeće (kao demonstraciju pogrešne konfiguracije)</h3>
+    <ul>
+        <li><a th:href="@{/actuator}">/actuator</a> — popis svih izloženih endpointa</li>
+        <li><a th:href="@{/actuator/env}">/actuator/env</a> — varijable okoline i tajne</li>
+        <li><a th:href="@{/actuator/health}">/actuator/health</a> — detalji zdravlja</li>
+        <li><a th:href="@{/trigger-error}">/trigger-error</a> — stack trace u odgovoru</li>
+    </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Uvoz narudžbi (XML)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color:#1c1c1c; }
+        a { color:#b8860b; }
+        textarea { width:100%; height:160px; font-family: monospace; padding:10px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; }
+        button { margin-top:12px; padding:10px 16px; border:0; border-radius:8px; background:#b8860b; color:#fff; cursor:pointer; }
+        pre { background:#f3f3f3; padding:12px; border-radius:8px; white-space:pre-wrap; }
+        .warn { background:#fff7e6; border:1px solid #ffe1a8; padding:12px; border-radius:8px; margin-top:16px; font-size:.9rem; }
+        code { background:#f3f3f3; padding:2px 6px; border-radius:4px; }
+    </style>
+</head>
+<body>
+<p><a th:href="@{/}">&larr; Natrag</a></p>
+<h1>Uvoz narudžbi iz XML-a</h1>
+<p>Zalijepi XML narudžbe i pošalji na obradu:</p>
+<textarea id="xml">&lt;?xml version="1.0"?&gt;
+&lt;narudzba&gt;&lt;artikl&gt;Kava 1kg&lt;/artikl&gt;&lt;/narudzba&gt;</textarea>
+<button onclick="send()">Pošalji</button>
+<pre id="out"></pre>
+
+<div class="warn">
+    XXE demo: zamijeni sadržaj sljedećim i pošalji — parser će pročitati lokalnu datoteku:
+    <pre>&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE foo [ &lt;!ENTITY xxe SYSTEM "file:///etc/hostname"&gt; ]&gt;
+&lt;narudzba&gt;&lt;artikl&gt;&amp;xxe;&lt;/artikl&gt;&lt;/narudzba&gt;</pre>
+</div>
+
+<script>
+function send() {
+    fetch('/xml/parse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/xml' },
+        body: document.getElementById('xml').value
+    }).then(r => r.text()).then(t => document.getElementById('out').textContent = t)
+      .catch(e => document.getElementById('out').textContent = 'Greska: ' + e);
+}
+</script>
+</body>
+</html>
